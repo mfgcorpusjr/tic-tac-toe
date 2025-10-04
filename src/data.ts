@@ -1,4 +1,15 @@
-import { type GameBoardTile } from "./types";
+import { type Player, type GameBoard, type GameBoardTile } from "@/types";
+
+export const INITIAL_PLAYERS: Player[] = [
+  { name: "Player 1", symbol: "X" },
+  { name: "Player 2", symbol: "O" },
+];
+
+export const INITIAL_GAME_BOARD: GameBoard = [
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined],
+];
 
 export const WINNING_COMBINATIONS: GameBoardTile[][] = [
   [

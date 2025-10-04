@@ -5,7 +5,6 @@ import TextInput from "@/components/ui/TextInput";
 import TextButton from "@/components/ui/TextButton";
 import useGameStore from "@/store/useGameStore";
 import { type Player } from "@/types";
-``;
 
 type PlayerProps = {
   player: Player;

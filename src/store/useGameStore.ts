@@ -1,27 +1,8 @@
 import { create } from "zustand";
 
 import { type Player, type GameBoardTile, type GameBoard } from "@/types";
-import { WINNING_COMBINATIONS } from "@/data";
-
-const INITIAL_PLAYERS: Player[] = [
-  { name: "Player 1", symbol: "X" },
-  { name: "Player 2", symbol: "O" },
-];
-
-const INITIAL_GAME_BOARD: GameBoard = [
-  [undefined, undefined, undefined],
-  [undefined, undefined, undefined],
-  [undefined, undefined, undefined],
-];
-
-const hasWinner = (gameBoard: GameBoard) => {
-  return WINNING_COMBINATIONS.some((combination) => {
-    const first = gameBoard[combination[0].row][combination[0].col];
-    const second = gameBoard[combination[1].row][combination[1].col];
-    const third = gameBoard[combination[2].row][combination[2].col];
-    return first && first == second && first === third;
-  });
-};
+import { INITIAL_PLAYERS, INITIAL_GAME_BOARD } from "@/data";
+import { hasWinner } from "@/utils";
 
 type GameStore = {
   activePlayerIndex: number;
@@ -34,7 +15,7 @@ type GameStore = {
   rematch: () => void;
 };
 
-const useGameStore = create<GameStore>((set, get) => ({
+const useGameStore = create<GameStore>((set) => ({
   activePlayerIndex: 0,
   players: INITIAL_PLAYERS,
   gameBoard: INITIAL_GAME_BOARD,
@@ -49,8 +30,8 @@ const useGameStore = create<GameStore>((set, get) => ({
   },
 
   handleTurn: (board: GameBoardTile) => {
-    set(() => {
-      const { activePlayerIndex, players, gameBoard } = get();
+    set((state) => {
+      const { activePlayerIndex, players, gameBoard } = state;
 
       const { row, col } = board;
       const updatedGameBoard = [...gameBoard.map((board) => [...board])];

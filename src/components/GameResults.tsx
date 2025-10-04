@@ -1,13 +1,14 @@
 import Button from "@/components/ui/Button";
 import useGameStore from "@/store/useGameStore";
-import { type Player } from "@/types";
 
-type GameResultsProps = {
-  winner?: Player;
-};
-
-export default function GameResults({ winner }: GameResultsProps) {
+export default function GameResults() {
+  const winner = useGameStore((state) => state.winner);
+  const isDraw = useGameStore((state) => state.isDraw);
   const rematch = useGameStore((state) => state.rematch);
+
+  if (!winner && !isDraw) {
+    return null;
+  }
 
   return (
     <div className="fixed inset-0 bg-zinc-900/50 flex justify-center items-center">
