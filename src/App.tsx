@@ -1,11 +1,11 @@
 import Header from "@/components/Header";
-import GameBoard from "@/components/GameBoard";
+import Game from "@/components/Game";
 
 export default function App() {
   return (
-    <div className="max-w-4xl mx-auto p-8 space-y-8">
+    <div className="max-w-3xl mx-auto p-8 space-y-8">
       <Header />
-      <GameBoard />
+      <Game />
     </div>
   );
 }

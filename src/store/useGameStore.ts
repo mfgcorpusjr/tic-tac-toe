@@ -2,9 +2,16 @@ import { create } from "zustand";
 
 import { type Player } from "@/types";
 
+const INITIAL_GAME_BOARD = [
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined],
+  [undefined, undefined, undefined],
+];
+
 type GameStore = {
   activePlayerIndex: number;
   players: Player[];
+  gameBoard: (string | undefined)[][];
   updateName: (player: Player) => void;
 };
 
@@ -15,6 +22,8 @@ const useGameStore = create<GameStore>((set) => ({
     { name: "Player 1", symbol: "X" },
     { name: "Player 2", symbol: "O" },
   ],
+
+  gameBoard: INITIAL_GAME_BOARD,
 
   updateName: (player: Player) => {
     set((state) => {
