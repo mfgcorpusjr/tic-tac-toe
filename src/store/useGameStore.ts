@@ -14,6 +14,7 @@ type GameStore = {
   players: Player[];
   gameBoard: GameBoard;
   winner?: Player;
+  isDraw?: boolean;
   updateName: (player: Player) => void;
   handleTurn: (board: GameBoardTile) => void;
 };
@@ -64,6 +65,8 @@ const useGameStore = create<GameStore>((set, get) => ({
           : 0,
         gameBoard: updatedGameBoard,
         winner: hasWinner ? players[activePlayerIndex] : undefined,
+        isDraw:
+          gameBoard.flat().every((tile) => tile !== undefined) && !hasWinner,
       };
     });
   },
