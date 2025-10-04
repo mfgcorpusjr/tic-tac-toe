@@ -34,7 +34,8 @@ export default function Player({ player, isActive }: PlayerProps) {
     <div
       className={twMerge(
         "flex-1 flex items-center gap-6 p-2",
-        isActive ? "border border-amber-200" : ""
+        isActive ? "border border-amber-200" : "",
+        isActive && !isEditing ? "animate-bounce" : ""
       )}
     >
       <div className="flex-1 flex items-center h-10">
