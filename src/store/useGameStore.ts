@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { type Player } from "@/types";
+import { type Player, type Board } from "@/types";
 
 const INITIAL_GAME_BOARD = [
   [undefined, undefined, undefined],
@@ -13,9 +13,10 @@ type GameStore = {
   players: Player[];
   gameBoard: (string | undefined)[][];
   updateName: (player: Player) => void;
+  handleTurn: (board: Board) => void;
 };
 
-const useGameStore = create<GameStore>((set) => ({
+const useGameStore = create<GameStore>((set, get) => ({
   activePlayerIndex: 0,
 
   players: [
@@ -31,6 +32,21 @@ const useGameStore = create<GameStore>((set) => ({
         p.symbol === player.symbol ? { ...p, name: player.name } : p
       );
       return { players };
+    });
+  },
+
+  handleTurn: (board: Board) => {
+    set((state) => {
+      const updatedGameBoard = [...state.gameBoard.map((board) => [...board])];
+
+      const { players, activePlayerIndex } = get();
+      updatedGameBoard[board.row][board.col] =
+        players[activePlayerIndex].symbol;
+
+      return {
+        activePlayerIndex: activePlayerIndex === 0 ? 1 : 0,
+        gameBoard: updatedGameBoard,
+      };
     });
   },
 }));
