@@ -3,7 +3,9 @@ export type Player = {
   symbol: string;
 };
 
-export type Board = {
+export type GameBoardTile = {
   row: number;
   col: number;
 };
+
+export type GameBoard = (string | undefined)[][];

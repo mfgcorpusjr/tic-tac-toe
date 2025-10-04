@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
-import { type Player, type Board } from "@/types";
+import { type Player, type GameBoardTile, type GameBoard } from "@/types";
+import { WINNING_COMBINATIONS } from "@/data";
 
 const INITIAL_GAME_BOARD = [
   [undefined, undefined, undefined],
@@ -11,9 +12,10 @@ const INITIAL_GAME_BOARD = [
 type GameStore = {
   activePlayerIndex: number;
   players: Player[];
-  gameBoard: (string | undefined)[][];
+  gameBoard: GameBoard;
+  winner?: Player;
   updateName: (player: Player) => void;
-  handleTurn: (board: Board) => void;
+  handleTurn: (board: GameBoardTile) => void;
 };
 
 const useGameStore = create<GameStore>((set, get) => ({
@@ -35,17 +37,33 @@ const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
-  handleTurn: (board: Board) => {
-    set((state) => {
-      const updatedGameBoard = [...state.gameBoard.map((board) => [...board])];
+  handleTurn: (board: GameBoardTile) => {
+    set(() => {
+      const { activePlayerIndex, players, gameBoard } = get();
 
-      const { players, activePlayerIndex } = get();
-      updatedGameBoard[board.row][board.col] =
-        players[activePlayerIndex].symbol;
+      const { row, col } = board;
+      const updatedGameBoard = [...gameBoard.map((board) => [...board])];
+      updatedGameBoard[row][col] = players[activePlayerIndex].symbol;
+
+      let hasWinner = false;
+      for (const combination of WINNING_COMBINATIONS) {
+        const first = updatedGameBoard[combination[0].row][combination[0].col];
+        const second = updatedGameBoard[combination[1].row][combination[1].col];
+        const third = updatedGameBoard[combination[2].row][combination[2].col];
+
+        if (first && first == second && first === third) {
+          hasWinner = true;
+        }
+      }
 
       return {
-        activePlayerIndex: activePlayerIndex === 0 ? 1 : 0,
+        activePlayerIndex: hasWinner
+          ? activePlayerIndex
+          : activePlayerIndex === 0
+          ? 1
+          : 0,
         gameBoard: updatedGameBoard,
+        winner: hasWinner ? players[activePlayerIndex] : undefined,
       };
     });
   },
